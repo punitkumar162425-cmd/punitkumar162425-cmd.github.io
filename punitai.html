@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>punit_portfolio · Professional Loans</title>
+    <!-- font awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1929 0%, #0b1e2f 100%);
+            min-height: 100vh;
+            overflow-y: auto;
+            color: #e7edf4;
+        }
+
+        /* Professional Color Scheme */
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #10b981;
+            --accent: #8b5cf6;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #0f172a;
+            --darker: #0a0f1c;
+            --card-bg: #1e293b;
+            --card-bg-light: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #2d3a4f;
+        }
+
+        /* Login Modal (unchanged) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: var(--card-bg);
+            border-radius: 32px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 480px;
+            margin: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        /* Header (unchanged) */
+        .header-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-title h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-message {
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .nifty-container {
+            background: var(--darker);
+            border-radius: 60px;
+            padding: 0.4rem;
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .nifty-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px var(--primary);
+        }
+
+        .nifty-label {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nifty-price {
+            padding: 0.5rem 1.5rem;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* KPI Cards (unchanged) */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -10px var(--primary);
+        }
+
+        .kpi-card.special {
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+        }
+
+        .card-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .special .card-label { color: rgba(255,255,255,0.8); }
+
+        .card-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .savings-input {
+            background: var(--darker);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 0.8rem 1rem;
+            color: var(--text-primary);
+            width: 100%;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Section Container (unchanged) */
+        .section-container {
+            background: var(--card-bg);
+            border-radius: 24px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 1.2rem 1.5rem;
+            background: var(--card-bg-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .minimize-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .minimize-btn:hover {
+            color: var(--primary);
+        }
+
+        .section-content {
+            padding: 1.5rem;
+            transition: max-height 0.3s ease;
+        }
+
+        .section-container.minimized .section-content {
+            display: none;
+        }
+
+        /* Spend Table (unchanged) */
+        .spend-table-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border-radius: 16px;
+            background: var(--darker);
+            margin-top: 1rem;
+        }
+
+        .spend-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .spend-table th {
+            text-align: left;
+            padding: 1rem;
+            background: var(--card-bg-light);
+            color: var(--text-primary);
+            position: sticky;
+            top: 0;
+        }
+
+        .spend-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .spend-table input {
+            width: 100%;
+            padding: 0.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+        }
+
+        .delete-btn {
+            color: var(--danger);
+            cursor: pointer;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .add-row-btn {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: var(--card-bg-light);
+            border: 2px dashed var(--primary);
+            border-radius: 40px;
+            width: 100%;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .add-row-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Stock Search (unchanged) */
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--darker);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .autocomplete-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            margin-top: 5px;
+        }
+
+        .autocomplete-list.active {
+            display: block;
+        }
+
+        .autocomplete-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .autocomplete-item:hover {
+            background: var(--card-bg-light);
+        }
+
+        .stock-symbol {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .stock-exchange {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: var(--darker);
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+        }
+
+        /* Company Sheet (unchanged) */
+        .company-sheet {
+            background: var(--card-bg-light);
+            border-radius: 20px;
+            margin-top: 1rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            display: none;
+        }
+
+        .company-sheet.active {
+            display: block;
+        }
+
+        .company-header {
+            padding: 1rem 1.5rem;
+            background: var(--darker);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .company-name-large {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .company-content {
+            padding: 1rem;
+        }
+
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .transaction-table th {
+            text-align: left;
+            padding: 1rem 0.5rem;
+            background: var(--card-bg);
+            color: var(--text-primary);
+        }
+
+        .transaction-table td {
+            padding: 0.8rem 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .transaction-table input {
+            width: 100%;
+            padding: 0.4rem;
+            background: var(--darker);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+        }
+
+        /* Crypto Grid (unchanged) */
+        .crypto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .crypto-card {
+            background: var(--darker);
+            border-radius: 16px;
+            padding: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .crypto-card input {
+            width: 100%;
+            padding: 0.5rem;
+            margin: 0.3rem 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+        }
+
+        .crypto-total {
+            margin-top: 0.5rem;
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        /* ==================== PROFESSIONAL LOAN CARDS ==================== */
+        .loans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .loan-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -10px;
+        }
+
+        /* Card-specific border colors */
+        .loan-card.card { 
+            border-color: rgba(239, 68, 68, 0.3);
+            background: linear-gradient(145deg, var(--card-bg), #2d1a1a);
+        }
+        .loan-card.emi { 
+            border-color: rgba(59, 130, 246, 0.3);
+            background: linear-gradient(145deg, var(--card-bg), #1a2533);
+        }
+        .loan-card.slice { 
+            border-color: rgba(139, 92, 246, 0.3);
+            background: linear-gradient(145deg, var(--card-bg), #241933);
+        }
+
+        /* Card header with icon */
+        .loan-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .loan-header i {
+            font-size: 1.4rem;
+        }
+
+        .loan-card.card .loan-header { color: #ef4444; }
+        .loan-card.emi .loan-header { color: #3b82f6; }
+        .loan-card.slice .loan-header { color: #8b5cf6; }
+
+        /* Main balance display */
+        .loan-balance {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.8rem 0;
+            color: var(--text-primary);
+        }
+
+        /* Quick stats on front */
+        .loan-quick-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .loan-quick-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .loan-quick-stats i {
+            font-size: 0.7rem;
+        }
+
+        /* Expand indicator */
+        .expand-indicator {
+            text-align: center;
+            margin-top: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        /* Expanded details section */
+        .loan-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            margin-top: 0;
+            border-radius: 16px;
+        }
+
+        .loan-card.expanded .loan-details {
+            max-height: 300px;
+            margin-top: 1rem;
+        }
+
+        /* Details container */
+        .loan-details-container {
+            background: var(--darker);
+            border-radius: 16px;
+            padding: 1.2rem;
+            border: 1px solid var(--border);
+        }
+
+        /* Detail rows */
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detail-value {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .detail-value.positive {
+            color: var(--secondary);
+        }
+
+        .detail-value.negative {
+            color: var(--danger);
+        }
+
+        /* Progress bar */
+        .loan-progress {
+            margin: 1rem 0 0.8rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--darker);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .loan-card.card .progress-fill { background: #ef4444; }
+        .loan-card.emi .progress-fill { background: #3b82f6; }
+        .loan-card.slice .progress-fill { background: #8b5cf6; }
+
+        /* Update input section */
+        .update-section {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .loan-input {
+            flex: 1;
+            padding: 0.6rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .update-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.2s;
+        }
+
+        .update-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .loan-card.card .update-btn { background: #ef4444; }
+        .loan-card.emi .update-btn { background: #3b82f6; }
+        .loan-card.slice .update-btn { background: #8b5cf6; }
+
+        /* EMI-specific details */
+        .emi-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .emi-detail-item {
+            background: var(--card-bg);
+            padding: 0.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .emi-detail-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        .emi-detail-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Quick Links (unchanged) */
+        .quick-links {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .link-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -10px var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Action Bar (unchanged) */
+        .action-bar {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* AI Chatbot (unchanged) */
+        .ai-chatbot-circle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .ai-circle-button {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        .ai-circle-button i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .ai-chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            display: none;
+        }
+
+        .ai-chat-window.active {
+            display: block;
+        }
+
+        .ai-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .ai-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: var(--darker);
+        }
+
+        .message {
+            margin: 0.5rem 0;
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message.user span {
+            background: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .message.bot span {
+            background: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .ai-input-area {
+            display: flex;
+            padding: 1rem;
+            background: var(--card-bg);
+        }
+
+        .ai-input-area input {
+            flex: 1;
+            padding: 0.8rem;
+            background: var(--darker);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-primary);
+        }
+
+        .ai-send {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border: none;
+            border-radius: 20px;
+            margin-left: 0.5rem;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal (unchanged) -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>punit_portfolio</h2>
+                <p style="color: var(--text-secondary);">Your Professional Finance Dashboard</p>
+            </div>
+            
+            <div class="tab-container" style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                <div class="tab" style="flex:1; text-align:center; padding:0.8rem; background:var(--darker); border-radius:40px; cursor:pointer;" onclick="switchTab('login')" id="loginTab">Login</div>
+                <div class="tab" style="flex:1; text-align:center; padding:0.8rem; background:var(--darker); border-radius:40px; cursor:pointer;" onclick="switchTab('register')" id="registerTab">Register</div>
+            </div>
+
+            <div id="loginForm">
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                    <label style="color:var(--text-secondary);">Email / Phone</label>
+                    <input type="text" id="loginUsername" placeholder="Enter email or phone" style="width:100%; padding:1rem; background:var(--darker); border:1px solid var(--border); border-radius:30px; color:var(--text-primary);">
+                </div>
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                    <label style="color:var(--text-secondary);">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" style="width:100%; padding:1rem; background:var(--darker); border:1px solid var(--border); border-radius:30px; color:var(--text-primary);">
+                </div>
+                <div class="error-message" id="loginError" style="color:var(--danger);"></div>
+                <button class="login-btn" onclick="handleLogin()" style="width:100%; padding:1rem; background:linear-gradient(135deg, var(--primary), var(--accent)); border:none; border-radius:30px; color:white; font-weight:600; cursor:pointer;">Login</button>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                    <label style="color:var(--text-secondary);">Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter your name" style="width:100%; padding:1rem; background:var(--darker); border:1px solid var(--border); border-radius:30px; color:var(--text-primary);">
+                </div>
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                    <label style="color:var(--text-secondary);">Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter email" style="width:100%; padding:1rem; background:var(--darker); border:1px solid var(--border); border-radius:30px; color:var(--text-primary);">
+                </div>
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                    <label style="color:var(--text-secondary);">Phone Number</label>
+                    <input type="tel" id="regPhone" placeholder="Enter phone number" style="width:100%; padding:1rem; background:var(--darker); border:1px solid var(--border); border-radius:30px; color:var(--text-primary);">
+                </div>
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                    <label style="color:var(--text-secondary);">Password</label>
+                    <input type="password" id="regPassword" placeholder="Create password" style="width:100%; padding:1rem; background:var(--darker); border:1px solid var(--border); border-radius:30px; color:var(--text-primary);">
+                </div>
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                    <label style="color:var(--text-secondary);">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm password" style="width:100%; padding:1rem; background:var(--darker); border:1px solid var(--border); border-radius:30px; color:var(--text-primary);">
+                </div>
+                <div class="error-message" id="registerError" style="color:var(--danger);"></div>
+                <button class="login-btn" onclick="handleRegister()" style="width:100%; padding:1rem; background:linear-gradient(135deg, var(--primary), var(--accent)); border:none; border-radius:30px; color:white; font-weight:600; cursor:pointer;">Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Header (unchanged) -->
+        <div class="header-card">
+            <div class="header-title">
+                <h1><i class="fas fa-chart-line"></i> punit_portfolio</h1>
+            </div>
+            <div class="welcome-message" id="welcomeMessage"></div>
+            <div class="nifty-container" onclick="window.open('https://in.tradingview.com/chart/KIVqXOf1/?symbol=NSE%3ANIFTY', '_blank')">
+                <span class="nifty-label"><i class="fas fa-chart-simple"></i> NIFTY 50</span>
+                <span class="nifty-price" id="niftyPrice">
+                    <span>₹25,713.45</span>
+                    <span class="nifty-change positive" style="color: var(--secondary);">
+                        <i class="fas fa-arrow-up"></i> +187.35 (0.73%)
+                    </span>
+                </span>
+            </div>
+            <div class="badge-container" style="display:flex; gap:10px;">
+                <span class="badge" id="saveBadge"><i class="fas fa-cloud"></i> ready</span>
+                <span class="badge" id="backupBadge"><i class="fas fa-database"></i> backup</span>
+            </div>
+        </div>
+
+        <!-- KPI Row (unchanged) -->
+        <div class="kpi-row">
+            <div class="kpi-card">
+                <div class="card-label">TOTAL SAVINGS</div>
+                <input type="number" class="savings-input" id="savingsInput" value="50000" onchange="updateSavings()" placeholder="Enter savings">
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.3rem;">pay</div>
+            </div>
+            <div class="kpi-card">
+                <div class="card-label">TOTAL SPEND</div>
+                <div class="card-value" id="spendDisplay">₹0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="card-label">STOCKS VALUE</div>
+                <div class="card-value" id="stocksValue">₹0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="card-label">CRYPTO VALUE</div>
+                <div class="card-value" id="cryptoValue">₹0</div>
+            </div>
+            <div class="kpi-card special">
+                <div class="card-label">TOTAL ASSETS</div>
+                <div class="card-value" id="totalAssets">₹0</div>
+            </div>
+        </div>
+
+        <!-- Expense Tracker (unchanged) -->
+        <div class="section-container" id="expenseSection">
+            <div class="section-header" onclick="toggleSection('expense')">
+                <div class="section-title">
+                    <i class="fas fa-wallet" style="color: var(--primary);"></i>
+                    Expense Tracker
+                </div>
+                <span class="minimize-btn" id="expenseMinimize">
+                    <i class="fas fa-minus-circle"></i>
+                </span>
+            </div>
+            <div class="section-content" id="expenseContent">
+                <div class="spend-table-container">
+                    <table class="spend-table">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Amount (₹)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="spendTableBody"></tbody>
+                    </table>
+                </div>
+                <button class="add-row-btn" onclick="addSpendRow()">
+                    <i class="fas fa-plus-circle"></i> Add Expense
+                </button>
+            </div>
+        </div>
+
+        <!-- Stock Search (unchanged) -->
+        <div class="section-container" id="stockSection">
+            <div class="section-header" onclick="toggleSection('stock')">
+                <div class="section-title">
+                    <i class="fas fa-search" style="color: var(--primary);"></i>
+                    Stock Search (NSE + BSE)
+                </div>
+                <span class="minimize-btn" id="stockMinimize">
+                    <i class="fas fa-minus-circle"></i>
+                </span>
+            </div>
+            <div class="section-content" id="stockContent">
+                <div class="search-wrapper">
+                    <input type="text" class="search-input" id="stockSearch" placeholder="Type company name or symbol..." autocomplete="off">
+                    <div class="autocomplete-list" id="stockAutocomplete"></div>
+                </div>
+                
+                <!-- Company Sheet -->
+                <div class="company-sheet" id="companySheet">
+                    <div class="company-header" onclick="toggleCompanyMinimize()">
+                        <span class="company-name-large" id="selectedCompany"></span>
+                        <i class="fas fa-minus-circle" style="color:var(--primary);"></i>
+                    </div>
+                    <div class="company-content" id="companyContent">
+                        <table class="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Date</th>
+                                    <th>Buy Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="companyTableBody"></tbody>
+                        </table>
+                        <button class="add-row-btn" onclick="addCompanyTransaction()" style="margin-top:1rem;">
+                            <i class="fas fa-plus-circle"></i> Add Transaction
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crypto Portfolio (unchanged) -->
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fab fa-bitcoin" style="color: var(--warning);"></i>
+                    Crypto Portfolio
+                </div>
+            </div>
+            <div class="section-content">
+                <div class="crypto-grid" id="cryptoGrid"></div>
+            </div>
+        </div>
+
+        <!-- Professional Loan Cards - UPDATED with important details -->
+        <div class="loans-grid" id="loansContainer"></div>
+
+        <!-- Quick Links (unchanged) -->
+        <div class="quick-links">
+            <div class="link-card" onclick="window.open('https://groww.in/stocks/user/explore')">
+                <i class="fas fa-chart-pie"></i>
+                <span>Groww</span>
+            </div>
+            <div class="link-card" onclick="window.open('https://zerodha.com', '_blank')">
+                <i class="fas fa-chart-line"></i>
+                <span>Zerodha</span>
+            </div>
+            <div class="link-card" onclick="window.open('https://www.nseindia.com', '_blank')">
+                <i class="fas fa-building"></i>
+                <span>NSE</span>
+            </div>
+            <div class="link-card" onclick="window.open('https://www.bseindia.com', '_blank')">
+                <i class="fas fa-building"></i>
+                <span>BSE</span>
+            </div>
+        </div>
+
+        <!-- Action Bar (unchanged) -->
+        <div class="action-bar">
+            <button class="btn" onclick="backup.createBackup()"><i class="fas fa-database"></i> Backup</button>
+            <button class="btn" onclick="backup.restoreBackup()"><i class="fas fa-undo-alt"></i> Restore</button>
+            <button class="btn" onclick="data.resetDefaults()"><i class="fas fa-undo"></i> Reset</button>
+        </div>
+    </div>
+
+    <!-- Circular AI Chatbot (unchanged) -->
+    <div class="ai-chatbot-circle">
+        <div class="ai-circle-button" onclick="toggleAIChat()">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="ai-chat-window" id="aiChatWindow">
+            <div class="ai-header">
+                <h3 style="display:flex; align-items:center; gap:8px;"><i class="fas fa-robot"></i> AI Assistant</h3>
+                <i class="fas fa-minus" onclick="toggleAIChat()" style="cursor:pointer;"></i>
+            </div>
+            <div class="ai-messages" id="aiMessages">
+                <div class="message bot">
+                    <span>Hello! I'm your AI assistant. How can I help?</span>
+                </div>
+            </div>
+            <div class="ai-input-area">
+                <input type="text" id="aiInput" placeholder="Ask me..." onkeypress="handleAIKeypress(event)">
+                <button class="ai-send" onclick="sendAIMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== STOCK DATABASE (unchanged) ====================
+        const STOCK_DATABASE = [
+            { symbol: 'RELIANCE', name: 'Reliance Industries', exchange: 'NSE' },
+            { symbol: 'TCS', name: 'Tata Consultancy Services', exchange: 'NSE' },
+            { symbol: 'HDFCBANK', name: 'HDFC Bank', exchange: 'NSE' },
+            { symbol: 'INFY', name: 'Infosys', exchange: 'NSE' },
+            { symbol: 'ICICIBANK', name: 'ICICI Bank', exchange: 'NSE' },
+            { symbol: 'ITC', name: 'ITC', exchange: 'NSE' },
+            { symbol: 'SBIN', name: 'State Bank of India', exchange: 'NSE' },
+            { symbol: 'BHARTIARTL', name: 'Bharti Airtel', exchange: 'NSE' },
+            { symbol: 'ADANIENT', name: 'Adani Enterprises', exchange: 'NSE' },
+            { symbol: 'ADANIPORTS', name: 'Adani Ports', exchange: 'NSE' },
+            { symbol: 'TATAMOTORS', name: 'Tata Motors', exchange: 'NSE' },
+            { symbol: 'TATASTEEL', name: 'Tata Steel', exchange: 'NSE' },
+            { symbol: 'TITAN', name: 'Titan Company', exchange: 'NSE' },
+            { symbol: 'SUZLON', name: 'Suzlon Energy', exchange: 'NSE' },
+            { symbol: 'YESBANK', name: 'Yes Bank', exchange: 'NSE' },
+            { symbol: 'PNB', name: 'Punjab National Bank', exchange: 'NSE' }
+        ];
+
+        // ==================== STATE (unchanged) ====================
+        const state = {
+            savings: 50000,
+            spend: 0,
+            stocksValue: 0,
+            cryptoValue: 0,
+            spendTransactions: [],
+            stockTransactions: {},
+            crypto: [
+                { name: 'Bitcoin', symbol: 'BTC', quantity: 0, price: 4500000 },
+                { name: 'Ethereum', symbol: 'ETH', quantity: 0, price: 320000 },
+                { name: 'Solana', symbol: 'SOL', quantity: 0, price: 8500 }
+            ],
+            loans: {
+                card: { balance: 0, interestRate: 24, dueDate: '15th', minPayment: 500 },
+                emi: { balance: 0, interestRate: 9.5, tenure: 36, monthlyEmi: 0 },
+                slice: { balance: 0, interestRate: 18, limit: 50000, available: 0 }
+            },
+            selectedCompany: null
+        };
+
+        // ==================== LOGIN FUNCTIONS (unchanged) ====================
+        let currentUser = null;
+
+        function switchTab(tab) {
+            if (tab === 'login') {
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('registerForm').style.display = 'none';
+                document.getElementById('loginTab').style.background = 'var(--primary)';
+                document.getElementById('registerTab').style.background = 'var(--darker)';
+            } else {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('registerForm').style.display = 'block';
+                document.getElementById('registerTab').style.background = 'var(--primary)';
+                document.getElementById('loginTab').style.background = 'var(--darker)';
+            }
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirmPassword').value;
+
+            if (!name || !email || !phone || !password || !confirm) {
+                document.getElementById('registerError').innerText = 'All fields required';
+                return;
+            }
+
+            if (password !== confirm) {
+                document.getElementById('registerError').innerText = 'Passwords do not match!';
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            users.push({ name, email, phone, password });
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('Registration successful!');
+            switchTab('login');
+        }
+
+        function handleLogin() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => (u.email === username || u.phone === username) && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                document.getElementById('loginModal').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active');
+                document.getElementById('welcomeMessage').innerHTML = `<i class="fas fa-user"></i> Welcome, ${user.name}!`;
+                loadData();
+            } else {
+                document.getElementById('loginError').innerText = 'Invalid credentials';
+            }
+        }
+
+        // ==================== SECTION MINIMIZE (unchanged) ====================
+        window.toggleSection = function(section) {
+            const container = document.getElementById(section + 'Section');
+            const icon = document.getElementById(section + 'Minimize').querySelector('i');
+            
+            container.classList.toggle('minimized');
+            if (container.classList.contains('minimized')) {
+                icon.className = 'fas fa-plus-circle';
+            } else {
+                icon.className = 'fas fa-minus-circle';
+            }
+        };
+
+        // ==================== STOCK SEARCH (unchanged) ====================
+        function setupStockSearch() {
+            const input = document.getElementById('stockSearch');
+            const list = document.getElementById('stockAutocomplete');
+
+            input.addEventListener('input', function() {
+                const val = this.value.toUpperCase().trim();
+                list.innerHTML = '';
+                list.classList.remove('active');
+
+                if (!val) return;
+
+                const matches = STOCK_DATABASE.filter(stock => 
+                    stock.symbol.includes(val) || 
+                    stock.name.toUpperCase().includes(val)
+                ).slice(0, 10);
+
+                if (matches.length === 0) return;
+
+                list.classList.add('active');
+
+                matches.forEach(stock => {
+                    const item = document.createElement('div');
+                    item.className = 'autocomplete-item';
+                    item.innerHTML = `
+                        <div>
+                            <span class="stock-symbol">${stock.symbol}</span>
+                            <span style="color:var(--text-secondary); margin-left:0.5rem;">${stock.name}</span>
+                        </div>
+                        <span class="stock-exchange">${stock.exchange}</span>
+                    `;
+                    item.onclick = () => {
+                        input.value = stock.symbol;
+                        list.classList.remove('active');
+                        openCompanySheet(stock.symbol);
+                    };
+                    list.appendChild(item);
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (e.target !== input && !list.contains(e.target)) {
+                    list.classList.remove('active');
+                }
+            });
+        }
+
+        // ==================== COMPANY SHEET FUNCTIONS (unchanged) ====================
+        function openCompanySheet(symbol) {
+            state.selectedCompany = symbol;
+            if (!state.stockTransactions[symbol]) {
+                state.stockTransactions[symbol] = [];
+            }
+            
+            document.getElementById('companySheet').classList.add('active');
+            document.getElementById('selectedCompany').innerText = symbol;
+            renderCompanyTransactions();
+        }
+
+        window.toggleCompanyMinimize = function() {
+            const content = document.getElementById('companyContent');
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+            } else {
+                content.style.display = 'none';
+            }
+        };
+
+        function renderCompanyTransactions() {
+            if (!state.selectedCompany) return;
+            
+            const transactions = state.stockTransactions[state.selectedCompany] || [];
+            let html = '';
+            
+            if (transactions.length === 0) {
+                html = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--text-secondary);">No transactions yet. Click "Add Transaction" to start.</td></tr>';
+            } else {
+                transactions.forEach((t, i) => {
+                    const total = (t.price || 0) * (t.qty || 0);
+                    html += `
+                    <tr>
+                        <td>${i+1}</td>
+                        <td><input type="date" value="${t.date || ''}" onchange="updateCompanyTransaction(${i}, 'date', this.value)"></td>
+                        <td><input type="number" value="${t.price || ''}" onchange="updateCompanyTransaction(${i}, 'price', this.value)" placeholder="Price"></td>
+                        <td><input type="number" value="${t.qty || ''}" onchange="updateCompanyTransaction(${i}, 'qty', this.value)" placeholder="Qty"></td>
+                        <td>₹${total.toLocaleString('en-IN')}</td>
+                        <td class="delete-btn" onclick="deleteCompanyTransaction(${i})"><i class="fas fa-trash"></i></td>
+                    </tr>
+                    `;
+                });
+            }
+            
+            document.getElementById('companyTableBody').innerHTML = html;
+            calculateStocksValue();
+        }
+
+        window.updateCompanyTransaction = function(index, field, value) {
+            if (!state.selectedCompany) return;
+            if (!state.stockTransactions[state.selectedCompany]) {
+                state.stockTransactions[state.selectedCompany] = [];
+            }
+            if (!state.stockTransactions[state.selectedCompany][index]) {
+                state.stockTransactions[state.selectedCompany][index] = {};
+            }
+            
+            state.stockTransactions[state.selectedCompany][index][field] = 
+                field === 'price' || field === 'qty' ? parseFloat(value) || 0 : value;
+            
+            renderCompanyTransactions();
+            saveData();
+        };
+
+        window.deleteCompanyTransaction = function(index) {
+            if (!state.selectedCompany) return;
+            state.stockTransactions[state.selectedCompany].splice(index, 1);
+            renderCompanyTransactions();
+            calculateStocksValue();
+            saveData();
+        };
+
+        window.addCompanyTransaction = function() {
+            if (!state.selectedCompany) return;
+            if (!state.stockTransactions[state.selectedCompany]) {
+                state.stockTransactions[state.selectedCompany] = [];
+            }
+            state.stockTransactions[state.selectedCompany].push({ date: '', price: 0, qty: 0 });
+            renderCompanyTransactions();
+        };
+
+        function calculateStocksValue() {
+            let total = 0;
+            Object.values(state.stockTransactions).forEach(transactions => {
+                transactions.forEach(t => {
+                    total += (t.price || 0) * (t.qty || 0);
+                });
+            });
+            state.stocksValue = total;
+            document.getElementById('stocksValue').innerText = '₹' + total.toLocaleString('en-IN');
+            updateTotalAssets();
+        }
+
+        // ==================== SPEND FUNCTIONS (unchanged) ====================
+        function renderSpendTable() {
+            let html = '';
+            if (state.spendTransactions.length === 0) {
+                html = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-secondary);">No expenses yet. Click "Add Expense" to start.</td></tr>';
+            } else {
+                state.spendTransactions.forEach((t, i) => {
+                    html += `
+                    <tr>
+                        <td>${i+1}</td>
+                        <td><input type="date" value="${t.date || ''}" onchange="updateSpend(${i}, 'date', this.value)"></td>
+                        <td><input type="text" value="${t.category || ''}" onchange="updateSpend(${i}, 'category', this.value)" placeholder="Category"></td>
+                        <td><input type="number" value="${t.amount || ''}" onchange="updateSpend(${i}, 'amount', this.value)" placeholder="Amount"></td>
+                        <td class="delete-btn" onclick="deleteSpend(${i})"><i class="fas fa-trash"></i></td>
+                    </tr>
+                    `;
+                });
+            }
+            document.getElementById('spendTableBody').innerHTML = html;
+            calculateSpend();
+        }
+
+        window.addSpendRow = function() {
+            state.spendTransactions.push({ date: '', category: '', amount: 0 });
+            renderSpendTable();
+            saveData();
+        };
+
+        window.updateSpend = function(index, field, value) {
+            state.spendTransactions[index][field] = field === 'amount' ? parseFloat(value) || 0 : value;
+            calculateSpend();
+            saveData();
+        };
+
+        window.deleteSpend = function(index) {
+            state.spendTransactions.splice(index, 1);
+            renderSpendTable();
+            calculateSpend();
+            saveData();
+        };
+
+        function calculateSpend() {
+            state.spend = state.spendTransactions.reduce((sum, t) => sum + (t.amount || 0), 0);
+            document.getElementById('spendDisplay').innerText = '₹' + state.spend.toLocaleString('en-IN');
+            updateTotalAssets();
+        }
+
+        window.updateSavings = function() {
+            const savingsInput = document.getElementById('savingsInput');
+            state.savings = parseFloat(savingsInput.value) || 0;
+            updateTotalAssets();
+            saveData();
+        };
+
+        // ==================== CRYPTO FUNCTIONS (unchanged) ====================
+        function renderCrypto() {
+            let html = '';
+            state.crypto.forEach((c, i) => {
+                const total = (c.quantity || 0) * (c.price || 0);
+                html += `
+                <div class="crypto-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="color:var(--warning); font-weight:600;">${c.name} (${c.symbol})</span>
+                        <i class="fab fa-bitcoin" style="color:var(--warning);"></i>
+                    </div>
+                    <input type="number" placeholder="Quantity" value="${c.quantity || 0}" onchange="updateCrypto(${i}, 'quantity', this.value)">
+                    <input type="number" placeholder="Price (₹)" value="${c.price || 0}" onchange="updateCrypto(${i}, 'price', this.value)">
+                    <div class="crypto-total">Total: ₹${total.toLocaleString('en-IN')}</div>
+                </div>
+                `;
+            });
+            document.getElementById('cryptoGrid').innerHTML = html;
+            calculateCryptoValue();
+        }
+
+        window.updateCrypto = function(index, field, value) {
+            state.crypto[index][field] = parseFloat(value) || 0;
+            calculateCryptoValue();
+            saveData();
+            renderCrypto();
+        };
+
+        function calculateCryptoValue() {
+            let total = 0;
+            state.crypto.forEach(c => {
+                total += (c.quantity || 0) * (c.price || 0);
+            });
+            state.cryptoValue = total;
+            document.getElementById('cryptoValue').innerText = '₹' + total.toLocaleString('en-IN');
+            updateTotalAssets();
+        }
+
+        function updateTotalAssets() {
+            const total = state.savings + state.stocksValue + state.cryptoValue;
+            document.getElementById('totalAssets').innerText = '₹' + total.toLocaleString('en-IN');
+        }
+
+        // ==================== PROFESSIONAL LOAN FUNCTIONS ====================
+        function renderLoans() {
+            const loans = [
+                { 
+                    key: 'card', 
+                    name: 'Credit Card', 
+                    icon: 'fa-credit-card', 
+                    color: '#ef4444',
+                    getDetails: (data) => `
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-percent"></i> Interest Rate</span>
+                            <span class="detail-value">${data.interestRate}% p.a.</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-calendar"></i> Due Date</span>
+                            <span class="detail-value">Every ${data.dueDate}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-coins"></i> Min. Payment</span>
+                            <span class="detail-value">₹${data.minPayment}</span>
+                        </div>
+                        <div class="loan-progress">
+                            <div class="progress-label">
+                                <span>Payment Progress</span>
+                                <span>${data.paidPercent || 0}%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${data.paidPercent || 0}%"></div>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    key: 'emi', 
+                    name: 'EMI Loan', 
+                    icon: 'fa-calendar-check', 
+                    color: '#3b82f6',
+                    getDetails: (data) => `
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-percent"></i> Interest Rate</span>
+                            <span class="detail-value">${data.interestRate}% p.a.</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-clock"></i> Tenure</span>
+                            <span class="detail-value">${data.tenure} months</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-calendar-check"></i> Monthly EMI</span>
+                            <span class="detail-value positive">₹${Math.round(data.balance / data.tenure).toLocaleString('en-IN')}</span>
+                        </div>
+                        <div class="emi-details">
+                            <div class="emi-detail-item">
+                                <div class="emi-detail-label">Principal</div>
+                                <div class="emi-detail-value">₹${Math.round(data.balance * 0.7).toLocaleString('en-IN')}</div>
+                            </div>
+                            <div class="emi-detail-item">
+                                <div class="emi-detail-label">Interest</div>
+                                <div class="emi-detail-value">₹${Math.round(data.balance * 0.3).toLocaleString('en-IN')}</div>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    key: 'slice', 
+                    name: 'Slice', 
+                    icon: 'fa-bolt', 
+                    color: '#8b5cf6',
+                    getDetails: (data) => {
+                        const available = data.limit - data.balance;
+                        return `
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-chart-line"></i> Credit Limit</span>
+                            <span class="detail-value">₹${data.limit.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-wallet"></i> Available</span>
+                            <span class="detail-value ${available > 0 ? 'positive' : 'negative'}">₹${available.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-percent"></i> Interest Rate</span>
+                            <span class="detail-value">${data.interestRate}% p.a.</span>
+                        </div>
+                        <div class="loan-progress">
+                            <div class="progress-label">
+                                <span>Utilization</span>
+                                <span>${Math.round((data.balance / data.limit) * 100)}%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${(data.balance / data.limit) * 100}%"></div>
+                            </div>
+                        </div>
+                    `}
+                }
+            ];
+            
+            let html = '';
+            loans.forEach(loan => {
+                const data = state.loans[loan.key];
+                
+                // Calculate paid percentage for credit card
+                if (loan.key === 'card') {
+                    data.paidPercent = Math.min(100, Math.round((data.minPayment / data.balance) * 100)) || 0;
+                }
+                
+                html += `
+                <div class="loan-card ${loan.key}" onclick="toggleLoan('${loan.key}')">
+                    <div class="loan-header" style="color:${loan.color};">
+                        <i class="fas ${loan.icon}"></i> ${loan.name}
+                    </div>
+                    <div class="loan-balance" id="loan-${loan.key}-balance">₹${data.balance.toLocaleString('en-IN')}</div>
+                    
+                    <!-- Quick stats on front (visible without expanding) -->
+                    <div class="loan-quick-stats">
+                        <span><i class="fas fa-percent"></i> ${data.interestRate}%</span>
+                        ${loan.key === 'card' ? `<span><i class="fas fa-calendar"></i> Due ${data.dueDate}</span>` : ''}
+                        ${loan.key === 'emi' ? `<span><i class="fas fa-clock"></i> ${data.tenure}m</span>` : ''}
+                        ${loan.key === 'slice' ? `<span><i class="fas fa-chart-line"></i> ₹${(data.limit - data.balance).toLocaleString('en-IN')}</span>` : ''}
+                    </div>
+                    
+                    <div class="expand-indicator">
+                        <i class="fas fa-chevron-down"></i> Click for details
+                    </div>
+                    
+                    <!-- Expanded details section -->
+                    <div class="loan-details" onclick="event.stopPropagation()">
+                        <div class="loan-details-container">
+                            ${loan.getDetails(data)}
+                            
+                            <div class="update-section">
+                                <input type="number" class="loan-input" id="loan-${loan.key}-input" placeholder="Update balance">
+                                <button class="update-btn" onclick="updateLoanBalance('${loan.key}')">
+                                    <i class="fas fa-check"></i> Update
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+            
+            document.getElementById('loansContainer').innerHTML = html;
+        }
+
+        window.toggleLoan = function(key) {
+            document.querySelectorAll('.loan-card').forEach(card => {
+                if (card.classList.contains(key)) {
+                    card.classList.toggle('expanded');
+                }
+            });
+        };
+
+        window.updateLoanBalance = function(key) {
+            const input = document.getElementById(`loan-${key}-input`);
+            const newBalance = parseFloat(input.value);
+            if (!isNaN(newBalance) && newBalance >= 0) {
+                state.loans[key].balance = newBalance;
+                
+                // Update slice available amount
+                if (key === 'slice') {
+                    state.loans[key].available = state.loans[key].limit - newBalance;
+                }
+                
+                document.getElementById(`loan-${key}-balance`).innerText = '₹' + newBalance.toLocaleString('en-IN');
+                renderLoans(); // Re-render to update all details
+                saveData();
+                input.value = '';
+            }
+        };
+
+        // ==================== AI CHATBOT (unchanged) ====================
+        window.toggleAIChat = function() {
+            document.getElementById('aiChatWindow').classList.toggle('active');
+        };
+
+        window.sendAIMessage = function() {
+            const input = document.getElementById('aiInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            const messages = document.getElementById('aiMessages');
+            messages.innerHTML += `<div class="message user"><span>${msg}</span></div>`;
+
+            setTimeout(() => {
+                const responses = [
+                    "Your savings are ₹" + state.savings.toLocaleString('en-IN'),
+                    "You have spent ₹" + state.spend.toLocaleString('en-IN') + " this month",
+                    "Your stocks value is ₹" + state.stocksValue.toLocaleString('en-IN'),
+                    "Crypto portfolio: ₹" + state.cryptoValue.toLocaleString('en-IN'),
+                    "Total assets: ₹" + (state.savings + state.stocksValue + state.cryptoValue).toLocaleString('en-IN'),
+                    "Credit Card balance: ₹" + state.loans.card.balance.toLocaleString('en-IN'),
+                    "EMI Loan balance: ₹" + state.loans.emi.balance.toLocaleString('en-IN'),
+                    "Slice balance: ₹" + state.loans.slice.balance.toLocaleString('en-IN')
+                ];
+                const reply = responses[Math.floor(Math.random() * responses.length)];
+                messages.innerHTML += `<div class="message bot"><span>${reply}</span></div>`;
+                messages.scrollTop = messages.scrollHeight;
+            }, 1000);
+
+            input.value = '';
+        };
+
+        window.handleAIKeypress = function(e) {
+            if (e.key === 'Enter') sendAIMessage();
+        };
+
+        // ==================== NIFTY PRICE (unchanged) ====================
+        function setNiftyPrice() {
+            const price = 25713.45;
+            const change = 187.35;
+            document.getElementById('niftyPrice').innerHTML = `
+                <span>₹${price.toLocaleString('en-IN')}</span>
+                <span class="nifty-change positive" style="color: var(--secondary);">
+                    <i class="fas fa-arrow-up"></i> +${change.toLocaleString('en-IN')} (0.73%)
+                </span>
+            `;
+        }
+
+        // ==================== DATA MANAGEMENT (unchanged) ====================
+        function saveData() {
+            const dataToSave = {
+                savings: state.savings,
+                spendTransactions: state.spendTransactions,
+                stockTransactions: state.stockTransactions,
+                crypto: state.crypto,
+                loans: state.loans
+            };
+            localStorage.setItem('punit_data', JSON.stringify(dataToSave));
+            document.getElementById('saveBadge').innerHTML = '<i class="fas fa-check-circle"></i> saved';
+            setTimeout(() => {
+                document.getElementById('saveBadge').innerHTML = '<i class="fas fa-cloud"></i> ready';
+            }, 2000);
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('punit_data');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    state.savings = data.savings || 50000;
+                    state.spendTransactions = data.spendTransactions || [];
+                    state.stockTransactions = data.stockTransactions || {};
+                    state.crypto = data.crypto || [
+                        { name: 'Bitcoin', symbol: 'BTC', quantity: 0, price: 4500000 },
+                        { name: 'Ethereum', symbol: 'ETH', quantity: 0, price: 320000 },
+                        { name: 'Solana', symbol: 'SOL', quantity: 0, price: 8500 }
+                    ];
+                    state.loans = data.loans || {
+                        card: { balance: 0, interestRate: 24, dueDate: '15th', minPayment: 500 },
+                        emi: { balance: 0, interestRate: 9.5, tenure: 36, monthlyEmi: 0 },
+                        slice: { balance: 0, interestRate: 18, limit: 50000, available: 0 }
+                    };
+                } catch (e) {}
+            }
+            
+            document.getElementById('savingsInput').value = state.savings;
+            renderSpendTable();
+            renderCrypto();
+            renderLoans();
+            calculateStocksValue();
+            calculateSpend();
+            calculateCryptoValue();
+            updateTotalAssets();
+        }
+
+        window.backup = {
+            createBackup() {
+                localStorage.setItem('punit_backup', JSON.stringify(state));
+                alert('✅ Backup created');
+            },
+            restoreBackup() {
+                const backup = localStorage.getItem('punit_backup');
+                if (backup) {
+                    Object.assign(state, JSON.parse(backup));
+                    loadData();
+                    alert('✅ Backup restored');
+                }
+            }
+        };
+
+        window.data = {
+            resetDefaults() {
+                if (confirm('Reset all data?')) {
+                    state.savings = 50000;
+                    state.spendTransactions = [];
+                    state.stockTransactions = {};
+                    state.crypto = [
+                        { name: 'Bitcoin', symbol: 'BTC', quantity: 0, price: 4500000 },
+                        { name: 'Ethereum', symbol: 'ETH', quantity: 0, price: 320000 },
+                        { name: 'Solana', symbol: 'SOL', quantity: 0, price: 8500 }
+                    ];
+                    state.loans = {
+                        card: { balance: 0, interestRate: 24, dueDate: '15th', minPayment: 500 },
+                        emi: { balance: 0, interestRate: 9.5, tenure: 36, monthlyEmi: 0 },
+                        slice: { balance: 0, interestRate: 18, limit: 50000, available: 0 }
+                    };
+                    loadData();
+                    saveData();
+                }
+            }
+        };
+
+        // Initialize
+        document.getElementById('loginTab').style.background = 'var(--primary)';
+        setupStockSearch();
+        setNiftyPrice();
+        setInterval(setNiftyPrice, 30000);
+    </script>
+</body>
+</html>
